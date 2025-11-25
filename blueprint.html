@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMR Spread Trading Blueprint | Full Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Instrument Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .terminal-bg {
+            background: linear-gradient(180deg, #0c0c0c 0%, #1a1a1a 100%);
+        }
+        .module-card {
+            transition: all 0.3s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-2px);
+            border-color: #10b981;
+        }
+        .code-block {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+        }
+        .sidebar-link.active {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: #10b981;
+        }
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .checklist-item input:checked + span {
+            text-decoration: line-through;
+            color: #52525b;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%);
+        }
+        .pro-tip {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+        .scroll-mt {
+            scroll-margin-top: 100px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans antialiased">
+
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-mono font-bold text-black">X</div>
+                    <span class="font-semibold">XMR Spread Blueprint</span>
+                    <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-full">FULL ACCESS</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="text-zinc-500 text-sm">Welcome back</span>
+                    <div class="w-8 h-8 bg-zinc-800 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex pt-16">
+        <!-- Sidebar Navigation -->
+        <aside class="fixed left-0 top-16 bottom-0 w-72 bg-zinc-950 border-r border-zinc-800 overflow-y-auto">
+            <div class="p-6">
+                <div class="text-xs text-zinc-500 uppercase tracking-wider mb-4">Modules</div>
+                
+                <nav class="space-y-1">
+                    <a href="#module-0" class="sidebar-link active block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">00</span> Quick Start
+                    </a>
+                    <a href="#module-1" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">01</span> The Strategy
+                    </a>
+                    <a href="#module-2" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">02</span> Exchange Setup
+                    </a>
+                    <a href="#module-3" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">03</span> API Configuration
+                    </a>
+                    <a href="#module-4" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">04</span> Spread Calculator
+                    </a>
+                    <a href="#module-5" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">05</span> Alert System
+                    </a>
+                    <a href="#module-6" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">06</span> Execution Playbook
+                    </a>
+                    <a href="#module-7" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">07</span> Advanced Automation
+                    </a>
+                    <a href="#module-8" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                        <span class="text-zinc-500 font-mono mr-2">08</span> Risk Management
+                    </a>
+                </nav>
+
+                <div class="mt-8 pt-6 border-t border-zinc-800">
+                    <div class="text-xs text-zinc-500 uppercase tracking-wider mb-4">Resources</div>
+                    <nav class="space-y-1">
+                        <a href="#calculator" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                            📊 Spread Calculator
+                        </a>
+                        <a href="#scripts" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                            💻 Python Scripts
+                        </a>
+                        <a href="#fee-table" class="sidebar-link block px-4 py-3 text-sm border-l-2 border-transparent text-zinc-300 hover:text-white">
+                            📋 Fee Reference
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="mt-8 p-4 bg-zinc-900 rounded-xl border border-zinc-800">
+                    <div class="text-sm font-medium mb-2">Your Progress</div>
+                    <div class="w-full bg-zinc-800 rounded-full h-2 mb-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-zinc-500">0 of 8 modules completed</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-72 flex-1 min-h-screen">
+            
+            <!-- Hero Header -->
+            <div class="terminal-bg border-b border-zinc-800">
+                <div class="max-w-4xl mx-auto px-12 py-16">
+                    <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-4 py-2 text-sm mb-6">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                        <span class="text-emerald-400">Purchase Confirmed — Full Access Granted</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">XMR Spread Trading Blueprint</h1>
+                    <p class="text-xl text-zinc-400 max-w-2xl">The complete system for capturing cross-exchange price differentials on Monero. From manual trades to fully automated alerts.</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-12 py-12">
+
+                <!-- Module 0: Quick Start -->
+                <section id="module-0" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">00</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Quick Start Checklist</h2>
+                            <p class="text-zinc-500">Get trading in under 2 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                        <p class="text-zinc-400 mb-6">Complete these steps in order. Each one unlocks the next. Most people are executing their first spread trade within 90 minutes.</p>
+                        
+                        <div class="space-y-4">
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Create accounts on Kraken, MEXC, and TradeOgre</span>
+                                <span class="text-zinc-600 text-sm">~20 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Complete KYC on Kraken (required for fiat)</span>
+                                <span class="text-zinc-600 text-sm">~15 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Generate API keys on all three exchanges</span>
+                                <span class="text-zinc-600 text-sm">~10 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Fund your buying exchange (MEXC or TradeOgre)</span>
+                                <span class="text-zinc-600 text-sm">~5 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Set up the spread calculator (Module 4)</span>
+                                <span class="text-zinc-600 text-sm">~15 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Configure price alerts (Module 5)</span>
+                                <span class="text-zinc-600 text-sm">~20 min</span>
+                            </label>
+                            
+                            <label class="checklist-item flex items-center gap-4 p-4 bg-zinc-900 rounded-lg cursor-pointer hover:bg-zinc-800/50 transition">
+                                <input type="checkbox" class="w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0">
+                                <span class="flex-1">Execute your first spread trade</span>
+                                <span class="text-zinc-600 text-sm">~15 min</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 1: The Strategy -->
+                <section id="module-1" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">01</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">The Strategy Explained</h2>
+                            <p class="text-zinc-500">Why this works and when it doesn't</p>
+                        </div>
+                    </div>
+
+                    <div class="prose prose-invert max-w-none">
+                        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                            <h3 class="text-xl font-semibold mb-4 text-white">The Core Concept</h3>
+                            <p class="text-zinc-400 mb-4">
+                                Cross-exchange arbitrage exploits price differences for the same asset across different trading venues. In efficient markets (Bitcoin on major exchanges), these gaps are <span class="text-white">0.01-0.05%</span> and close within milliseconds. Institutional market makers and HFT bots compete aggressively to capture them.
+                            </p>
+                            <p class="text-zinc-400 mb-4">
+                                Monero is different. Regulatory pressure has driven XMR off major centralized exchanges. Binance, OKX, Huobi, and others delisted it. What remains is a fragmented market:
+                            </p>
+                            <ul class="text-zinc-400 space-y-2 mb-4">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400 mt-1">→</span>
+                                    <span><strong class="text-white">Kraken</strong> — The largest remaining exchange with fiat pairs. Premium pricing due to liquidity and trust.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400 mt-1">→</span>
+                                    <span><strong class="text-white">MEXC</strong> — High-volume Asian exchange. Often trades at discount to Kraken.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400 mt-1">→</span>
+                                    <span><strong class="text-white">TradeOgre</strong> — Small, privacy-focused exchange. Lowest liquidity = largest discounts.</span>
+                                </li>
+                            </ul>
+                            <p class="text-zinc-400">
+                                The spread between these venues regularly hits <span class="text-emerald-400 font-semibold">3-8%</span>. That's not a typo. That's your edge.
+                            </p>
+                        </div>
+
+                        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                            <h3 class="text-xl font-semibold mb-4 text-white">Why Hasn't This Been Arbitraged Away?</h3>
+                            <div class="space-y-4 text-zinc-400">
+                                <p><strong class="text-white">1. Institutional avoidance.</strong> Compliance teams at trading firms won't approve Monero trading. No fund wants to explain XMR positions to auditors or LPs.</p>
+                                <p><strong class="text-white">2. No derivatives.</strong> You can't short XMR on most platforms. Without shorting, you can't run delta-neutral arb strategies that institutions prefer.</p>
+                                <p><strong class="text-white">3. Withdrawal friction.</strong> Many exchanges have slow or restricted XMR withdrawals. This creates risk that keeps bots away.</p>
+                                <p><strong class="text-white">4. Low absolute volume.</strong> The total daily volume isn't worth building infrastructure for. A HFT firm isn't going to deploy engineers for $2M/day volume.</p>
+                            </div>
+                        </div>
+
+                        <div class="warning-box border border-yellow-500/30 rounded-xl p-6 mb-8">
+                            <div class="flex items-start gap-4">
+                                <span class="text-2xl">⚠️</span>
+                                <div>
+                                    <h4 class="font-semibold text-yellow-400 mb-2">When This Strategy Fails</h4>
+                                    <ul class="text-zinc-400 space-y-2 text-sm">
+                                        <li>• <strong>Exchange withdrawal halts.</strong> If you buy and can't withdraw, you're stuck. Always check withdrawal status before buying.</li>
+                                        <li>• <strong>Price moves against you during transfer.</strong> XMR confirms in ~2-20 minutes. In volatile markets, the spread can flip.</li>
+                                        <li>• <strong>Liquidity evaporates.</strong> The ask you saw at $148 might only have 5 XMR depth. Buying 50 XMR fills at $149.50.</li>
+                                        <li>• <strong>Fat finger errors.</strong> Sending to wrong address, selling at wrong price, miscalculating fees.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pro-tip border border-emerald-500/30 rounded-xl p-6">
+                            <div class="flex items-start gap-4">
+                                <span class="text-2xl">💡</span>
+                                <div>
+                                    <h4 class="font-semibold text-emerald-400 mb-2">Pro Tip: The "Free Money" Threshold</h4>
+                                    <p class="text-zinc-400 text-sm">
+                                        After accounting for trading fees (~0.2% each side) and withdrawal fees (~0.0001 XMR), you need a raw spread of at least <span class="text-white">0.6%</span> to break even. We recommend only taking trades at <span class="text-emerald-400 font-semibold">2%+ spreads</span> to have meaningful profit and margin for error.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 2: Exchange Setup -->
+                <section id="module-2" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">02</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Exchange Setup & Configuration</h2>
+                            <p class="text-zinc-500">Account creation and optimization</p>
+                        </div>
+                    </div>
+
+                    <!-- Kraken -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-6">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🐙</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">Kraken</h3>
+                                <p class="text-zinc-500 text-sm">Your selling exchange (premium prices)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-zinc-400">
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">01</span>
+                                <div>
+                                    <p class="text-white font-medium">Create account at kraken.com</p>
+                                    <p class="text-sm">Use a unique email. Enable 2FA immediately (TOTP, not SMS).</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">02</span>
+                                <div>
+                                    <p class="text-white font-medium">Complete Intermediate verification</p>
+                                    <p class="text-sm">Required for fiat withdrawals. ID + selfie. Usually approved in 1-24 hours.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">03</span>
+                                <div>
+                                    <p class="text-white font-medium">Link a bank account</p>
+                                    <p class="text-sm">For withdrawing your profits. SEPA for EU, wire for US. Takes 1-5 days to verify.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">04</span>
+                                <div>
+                                    <p class="text-white font-medium">Whitelist your XMR deposit address</p>
+                                    <p class="text-sm">Go to Funding → Deposit → Monero. Copy your deposit address. Save it somewhere permanent.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-zinc-800/50 rounded-lg">
+                            <div class="text-sm">
+                                <span class="text-zinc-500">Fee tier:</span>
+                                <span class="text-white ml-2">0.16% maker / 0.26% taker</span>
+                                <span class="text-zinc-600 mx-2">|</span>
+                                <span class="text-zinc-500">XMR withdrawal:</span>
+                                <span class="text-white ml-2">0.00015 XMR (~$0.02)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEXC -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-6">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">Ⓜ️</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">MEXC</h3>
+                                <p class="text-zinc-500 text-sm">Primary buying exchange (discount prices, no KYC required)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-zinc-400">
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">01</span>
+                                <div>
+                                    <p class="text-white font-medium">Create account at mexc.com</p>
+                                    <p class="text-sm">Email only. No KYC required for crypto-to-crypto trading up to 10 BTC/day.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">02</span>
+                                <div>
+                                    <p class="text-white font-medium">Enable all security features</p>
+                                    <p class="text-sm">2FA + anti-phishing code + withdrawal whitelist. Non-negotiable.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">03</span>
+                                <div>
+                                    <p class="text-white font-medium">Fund with USDT</p>
+                                    <p class="text-sm">Deposit USDT via TRC-20 (cheapest) or ERC-20. You'll use this to buy XMR.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">04</span>
+                                <div>
+                                    <p class="text-white font-medium">Add Kraken address to whitelist</p>
+                                    <p class="text-sm">Security → Withdrawal Whitelist → Add your Kraken XMR deposit address. 24h lock on new addresses.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-zinc-800/50 rounded-lg">
+                            <div class="text-sm">
+                                <span class="text-zinc-500">Fee tier:</span>
+                                <span class="text-white ml-2">0.10% maker / 0.10% taker</span>
+                                <span class="text-zinc-600 mx-2">|</span>
+                                <span class="text-zinc-500">XMR withdrawal:</span>
+                                <span class="text-white ml-2">0.0001 XMR (~$0.015)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TradeOgre -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                                <span class="text-2xl">🐲</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">TradeOgre</h3>
+                                <p class="text-zinc-500 text-sm">Deepest discounts, lowest liquidity</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-zinc-400">
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">01</span>
+                                <div>
+                                    <p class="text-white font-medium">Create account at tradeogre.com</p>
+                                    <p class="text-sm">Email only. No KYC. Minimalist exchange focused on privacy coins.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">02</span>
+                                <div>
+                                    <p class="text-white font-medium">Deposit BTC or USDT</p>
+                                    <p class="text-sm">XMR/BTC has better liquidity than XMR/USDT here. Consider using BTC as your quote currency.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">03</span>
+                                <div>
+                                    <p class="text-white font-medium">Check order book depth before trading</p>
+                                    <p class="text-sm">Low liquidity means slippage. Don't market buy more than the visible bid/ask can support.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-zinc-800/50 rounded-lg">
+                            <div class="text-sm">
+                                <span class="text-zinc-500">Fee tier:</span>
+                                <span class="text-white ml-2">0.20% flat</span>
+                                <span class="text-zinc-600 mx-2">|</span>
+                                <span class="text-zinc-500">XMR withdrawal:</span>
+                                <span class="text-white ml-2">0.0005 XMR (~$0.08)</span>
+                            </div>
+                        </div>
+
+                        <div class="warning-box border border-yellow-500/30 rounded-xl p-4 mt-6">
+                            <p class="text-sm text-zinc-400">
+                                <span class="text-yellow-400 font-semibold">⚠️ Liquidity Warning:</span> TradeOgre often has less than $50k in the order book. For trades over 20 XMR, use limit orders and be patient.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 3: API Configuration -->
+                <section id="module-3" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">03</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">API Configuration</h2>
+                            <p class="text-zinc-500">Connecting to exchanges programmatically</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-white">Why Use APIs?</h3>
+                        <p class="text-zinc-400 mb-4">
+                            You can run this strategy manually using web interfaces. But APIs unlock:
+                        </p>
+                        <ul class="text-zinc-400 space-y-2 mb-6">
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span>
+                                Real-time price monitoring across all exchanges simultaneously
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span>
+                                Instant spread calculation with accurate fee accounting
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span>
+                                Automated alerts when spreads hit your threshold
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span>
+                                Faster order execution (no clicking through UIs)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kraken API -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <span>🐙</span> Kraken API Setup
+                        </h3>
+                        
+                        <div class="space-y-4 text-zinc-400 mb-6">
+                            <p>Navigate to <span class="font-mono text-emerald-400">Settings → API</span> in your Kraken account.</p>
+                            <p>Create a new key with these permissions:</p>
+                        </div>
+
+                        <div class="code-block border border-zinc-700 rounded-lg p-4 font-mono text-sm mb-6">
+                            <div class="text-zinc-500 mb-2"># Required permissions</div>
+                            <div class="text-emerald-400">Query Funds</div>
+                            <div class="text-emerald-400">Query Open Orders & Trades</div>
+                            <div class="text-emerald-400">Query Closed Orders & Trades</div>
+                            <div class="text-emerald-400">Create & Modify Orders</div>
+                            <div class="text-zinc-500 mt-2"># Optional (for automation)</div>
+                            <div class="text-yellow-400">Withdraw Funds (use with caution)</div>
+                        </div>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: Kraken connection</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import krakenex
+from pykrakenapi import KrakenAPI
+
+# Initialize connection
+api = krakenex.API()
+api.load_key('kraken.key')  # File with API key & secret
+k = KrakenAPI(api)
+
+# Get XMR/USD ticker
+ticker = k.get_ticker_information('XMRUSD')
+ask_price = float(ticker['a'][0][0])  # Best ask
+bid_price = float(ticker['b'][0][0])  # Best bid
+
+print(f"Kraken XMR/USD: ${bid_price:.2f} / ${ask_price:.2f}")</code></pre>
+                        </div>
+
+                        <div class="mt-4 p-4 bg-zinc-800/50 rounded-lg text-sm">
+                            <span class="text-zinc-500">kraken.key format:</span>
+                            <code class="text-zinc-300 ml-2">API_KEY\nAPI_SECRET</code>
+                        </div>
+                    </div>
+
+                    <!-- MEXC API -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <span>Ⓜ️</span> MEXC API Setup
+                        </h3>
+                        
+                        <div class="space-y-4 text-zinc-400 mb-6">
+                            <p>Navigate to <span class="font-mono text-emerald-400">API Management</span> in your MEXC account.</p>
+                            <p>Create a new API key with Spot Trading permissions. Restrict to your IP address.</p>
+                        </div>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: MEXC connection</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import hmac
+import hashlib
+import requests
+import time
+
+MEXC_API_KEY = "your_api_key"
+MEXC_SECRET = "your_secret"
+
+def get_mexc_price():
+    url = "https://api.mexc.com/api/v3/ticker/bookTicker"
+    params = {"symbol": "XMRUSDT"}
+    response = requests.get(url, params=params)
+    data = response.json()
+    return {
+        "bid": float(data["bidPrice"]),
+        "ask": float(data["askPrice"])
+    }
+
+price = get_mexc_price()
+print(f"MEXC XMR/USDT: ${price['bid']:.2f} / ${price['ask']:.2f}")</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- TradeOgre API -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <span>🐲</span> TradeOgre API Setup
+                        </h3>
+                        
+                        <div class="space-y-4 text-zinc-400 mb-6">
+                            <p>TradeOgre uses HTTP Basic Auth. Create keys in <span class="font-mono text-emerald-400">Account → Settings → API Keys</span>.</p>
+                        </div>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: TradeOgre connection</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import requests
+from requests.auth import HTTPBasicAuth
+
+TO_API_KEY = "your_api_key"
+TO_SECRET = "your_secret"
+
+def get_tradeogre_price():
+    # XMR-BTC market (convert to USD using BTC price)
+    url = "https://tradeogre.com/api/v1/ticker/XMR-BTC"
+    response = requests.get(url)
+    data = response.json()
+    
+    # Get BTC/USD for conversion
+    btc_url = "https://tradeogre.com/api/v1/ticker/BTC-USDT"
+    btc_response = requests.get(btc_url)
+    btc_price = float(btc_response.json()["price"])
+    
+    return {
+        "bid": float(data["bid"]) * btc_price,
+        "ask": float(data["ask"]) * btc_price
+    }
+
+price = get_tradeogre_price()
+print(f"TradeOgre XMR: ${price['bid']:.2f} / ${price['ask']:.2f}")</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 4: Spread Calculator -->
+                <section id="module-4" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">04</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Spread Calculator</h2>
+                            <p class="text-zinc-500">Know your profit before you trade</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-white">The Math</h3>
+                        <p class="text-zinc-400 mb-6">Before you execute any trade, you need to know your exact profit after all fees. Here's the formula:</p>
+
+                        <div class="code-block border border-zinc-700 rounded-lg p-6 font-mono text-sm mb-6">
+                            <div class="text-zinc-500 mb-4"># Net Profit Calculation</div>
+                            <div class="space-y-2">
+                                <div><span class="text-zinc-500">buy_cost</span> = <span class="text-orange-400">amount</span> × <span class="text-orange-400">buy_price</span> × <span class="text-zinc-400">(1 + buy_fee)</span></div>
+                                <div><span class="text-zinc-500">transfer_cost</span> = <span class="text-orange-400">withdrawal_fee</span> × <span class="text-orange-400">current_price</span></div>
+                                <div><span class="text-zinc-500">sell_proceeds</span> = <span class="text-emerald-400">amount</span> × <span class="text-emerald-400">sell_price</span> × <span class="text-zinc-400">(1 - sell_fee)</span></div>
+                                <div class="pt-4 border-t border-zinc-700 mt-4">
+                                    <span class="text-emerald-400 font-bold">net_profit</span> = <span class="text-zinc-300">sell_proceeds - buy_cost - transfer_cost</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Calculator -->
+                    <div id="calculator" class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-700 rounded-xl p-8 mb-8">
+                        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                            <span>📊</span> Live Spread Calculator
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Buy Price (MEXC)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500">$</span>
+                                    <input type="number" id="buyPrice" value="148.22" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg pl-8 pr-4 py-3 text-white font-mono focus:outline-none focus:border-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Sell Price (Kraken)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500">$</span>
+                                    <input type="number" id="sellPrice" value="155.80" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg pl-8 pr-4 py-3 text-white font-mono focus:outline-none focus:border-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Amount (XMR)</label>
+                                <input type="number" id="amount" value="50" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white font-mono focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Preset</label>
+                                <select id="preset" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="mexc-kraken">MEXC → Kraken</option>
+                                    <option value="tradeogre-kraken">TradeOgre → Kraken</option>
+                                    <option value="custom">Custom Fees</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-zinc-700 pt-6">
+                            <div class="grid md:grid-cols-4 gap-4 text-center">
+                                <div class="bg-zinc-800/50 rounded-lg p-4">
+                                    <div class="text-zinc-500 text-sm mb-1">Raw Spread</div>
+                                    <div id="rawSpread" class="text-xl font-mono text-white">5.1%</div>
+                                </div>
+                                <div class="bg-zinc-800/50 rounded-lg p-4">
+                                    <div class="text-zinc-500 text-sm mb-1">Total Fees</div>
+                                    <div id="totalFees" class="text-xl font-mono text-orange-400">$19.87</div>
+                                </div>
+                                <div class="bg-zinc-800/50 rounded-lg p-4">
+                                    <div class="text-zinc-500 text-sm mb-1">Net Spread</div>
+                                    <div id="netSpread" class="text-xl font-mono text-white">4.8%</div>
+                                </div>
+                                <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-lg p-4">
+                                    <div class="text-emerald-400 text-sm mb-1">Net Profit</div>
+                                    <div id="netProfit" class="text-xl font-mono font-bold text-emerald-400">$359.13</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                        <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                            <span>Python: Complete spread calculator</span>
+                            <button class="hover:text-white transition">Copy</button>
+                        </div>
+                        <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">def calculate_spread(buy_price, sell_price, amount, 
+                     buy_fee=0.001, sell_fee=0.0026, 
+                     withdrawal_fee=0.0001):
+    """
+    Calculate net profit from an XMR spread trade.
+    
+    Args:
+        buy_price: Price on buy exchange (e.g., MEXC)
+        sell_price: Price on sell exchange (e.g., Kraken)
+        amount: XMR amount to trade
+        buy_fee: Trading fee on buy exchange (0.1% = 0.001)
+        sell_fee: Trading fee on sell exchange (0.26% = 0.0026)
+        withdrawal_fee: XMR withdrawal fee
+    
+    Returns:
+        dict with profit breakdown
+    """
+    # Costs
+    buy_cost = amount * buy_price * (1 + buy_fee)
+    transfer_cost = withdrawal_fee * sell_price
+    
+    # Proceeds (after receiving on Kraken)
+    received_amount = amount - withdrawal_fee
+    sell_proceeds = received_amount * sell_price * (1 - sell_fee)
+    
+    # Profit
+    gross_profit = (sell_price - buy_price) * amount
+    total_fees = buy_cost - (amount * buy_price) + \
+                 (received_amount * sell_price) - sell_proceeds + \
+                 transfer_cost
+    net_profit = sell_proceeds - buy_cost
+    
+    return {
+        "gross_profit": gross_profit,
+        "total_fees": total_fees,
+        "net_profit": net_profit,
+        "raw_spread": (sell_price - buy_price) / buy_price * 100,
+        "net_spread": net_profit / buy_cost * 100,
+        "profitable": net_profit > 0
+    }
+
+# Example
+result = calculate_spread(
+    buy_price=148.22,
+    sell_price=155.80,
+    amount=50
+)
+print(f"Net Profit: ${result['net_profit']:.2f}")
+print(f"Net Spread: {result['net_spread']:.2f}%")
+print(f"Worth it: {'✓ Yes' if result['profitable'] else '✗ No'}")</code></pre>
+                    </div>
+                </section>
+
+                <!-- Module 5: Alert System -->
+                <section id="module-5" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">05</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Alert System</h2>
+                            <p class="text-zinc-500">Get notified when spreads open</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <p class="text-zinc-400 mb-6">
+                            You can't stare at prices all day. The alert system monitors spreads 24/7 and pings you when opportunities appear. We'll set up three methods, from simplest to most powerful.
+                        </p>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-zinc-800/50 rounded-lg p-4 text-center">
+                                <div class="text-2xl mb-2">🟢</div>
+                                <div class="font-medium text-white">TradingView</div>
+                                <div class="text-sm text-zinc-500">Free, manual setup</div>
+                            </div>
+                            <div class="bg-zinc-800/50 rounded-lg p-4 text-center">
+                                <div class="text-2xl mb-2">🔵</div>
+                                <div class="font-medium text-white">Telegram Bot</div>
+                                <div class="text-sm text-zinc-500">Custom, requires server</div>
+                            </div>
+                            <div class="bg-zinc-800/50 rounded-lg p-4 text-center">
+                                <div class="text-2xl mb-2">🟣</div>
+                                <div class="font-medium text-white">Discord Webhook</div>
+                                <div class="text-sm text-zinc-500">Team-friendly</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Telegram Bot Setup -->
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <span>🔵</span> Telegram Alert Bot
+                        </h3>
+
+                        <div class="space-y-4 text-zinc-400 mb-6">
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">01</span>
+                                <div>
+                                    <p class="text-white font-medium">Create a Telegram bot</p>
+                                    <p class="text-sm">Message <code class="bg-zinc-800 px-2 py-1 rounded">@BotFather</code> on Telegram. Send <code class="bg-zinc-800 px-2 py-1 rounded">/newbot</code> and follow prompts. Save your bot token.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 font-mono text-sm mt-1">02</span>
+                                <div>
+                                    <p class="text-white font-medium">Get your chat ID</p>
+                                    <p class="text-sm">Message your bot, then visit <code class="bg-zinc-800 px-2 py-1 rounded text-xs">api.telegram.org/bot[TOKEN]/getUpdates</code> to find your chat ID.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: Telegram spread alerter</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import requests
+import time
+
+TELEGRAM_TOKEN = "your_bot_token"
+CHAT_ID = "your_chat_id"
+SPREAD_THRESHOLD = 3.0  # Alert when spread > 3%
+
+def send_telegram(message):
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    requests.post(url, json={"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML"})
+
+def get_prices():
+    # Fetch from all exchanges (simplified)
+    kraken = get_kraken_price()   # Your Kraken function
+    mexc = get_mexc_price()       # Your MEXC function
+    tradeogre = get_tradeogre_price()  # Your TradeOgre function
+    return {"kraken": kraken, "mexc": mexc, "tradeogre": tradeogre}
+
+def check_spreads():
+    prices = get_prices()
+    kraken_bid = prices["kraken"]["bid"]
+    
+    for exchange in ["mexc", "tradeogre"]:
+        ask = prices[exchange]["ask"]
+        spread = (kraken_bid - ask) / ask * 100
+        
+        if spread > SPREAD_THRESHOLD:
+            msg = f"""
+🚨 <b>SPREAD ALERT</b> 🚨
+
+{exchange.upper()} → Kraken
+Buy: <code>${ask:.2f}</code>
+Sell: <code>${kraken_bid:.2f}</code>
+<b>Spread: {spread:.2f}%</b>
+
+⚡ Execute now: https://kraken.com/trade
+            """
+            send_telegram(msg)
+
+# Run every 30 seconds
+while True:
+    try:
+        check_spreads()
+    except Exception as e:
+        print(f"Error: {e}")
+    time.sleep(30)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="pro-tip border border-emerald-500/30 rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <span class="text-2xl">💡</span>
+                            <div>
+                                <h4 class="font-semibold text-emerald-400 mb-2">Pro Tip: Rate Limiting</h4>
+                                <p class="text-zinc-400 text-sm">
+                                    Don't query APIs too frequently or you'll get banned. 30-second intervals are safe for all three exchanges. For faster monitoring, use WebSocket connections (covered in Module 7).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 6: Execution Playbook -->
+                <section id="module-6" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">06</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Execution Playbook</h2>
+                            <p class="text-zinc-500">Step-by-step trade execution</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <h3 class="text-xl font-semibold mb-6 text-white">The 7-Minute Trade</h3>
+                        <p class="text-zinc-400 mb-8">Here's exactly how to execute a spread trade. Practice this flow until it's muscle memory.</p>
+
+                        <div class="relative">
+                            <div class="absolute left-6 top-0 bottom-0 w-px bg-zinc-700"></div>
+                            
+                            <div class="space-y-8">
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">1</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Verify the spread is real</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Open both exchanges side by side. Check the actual order book, not just the ticker. Confirm there's enough liquidity for your size.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-zinc-500">Check:</span> MEXC ask depth, Kraken bid depth
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">2</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Run the calculator</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Input real prices and your intended amount. Only proceed if net profit is positive and meets your minimum threshold.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-zinc-500">Minimum:</span> <span class="text-emerald-400">$50 profit or 2% net spread</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">3</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Buy on the cheap exchange</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Execute a market or limit order on MEXC/TradeOgre. For amounts over $5k, use limit orders slightly above the ask to fill immediately without excess slippage.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-red-400">BUY</span> <span class="text-white">50 XMR</span> @ <span class="text-zinc-400">MEXC</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">4</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Initiate withdrawal immediately</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Don't wait. The moment your buy fills, start the withdrawal to your Kraken XMR address. This is the bottleneck — every minute matters.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-zinc-500">To:</span> <span class="text-zinc-300">[Your Kraken XMR address]</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-zinc-600 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">5</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Wait for confirmations</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">XMR block time is ~2 minutes. Most exchanges require 10 confirmations (~20 min). Kraken requires 10. Monitor the transaction.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-zinc-500">Track:</span> <span class="text-blue-400">xmrchain.net</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">6</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Sell on Kraken</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Once funds arrive, sell immediately. Use a limit order 1-2 cents below the current bid for instant fill, or market order if time-sensitive.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-emerald-400">SELL</span> <span class="text-white">49.9999 XMR</span> @ <span class="text-zinc-400">Kraken</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex gap-6">
+                                    <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center z-10 flex-shrink-0">
+                                        <span class="font-mono font-bold text-black">7</span>
+                                    </div>
+                                    <div class="flex-1 pt-2">
+                                        <h4 class="font-semibold text-white mb-2">Cycle or cash out</h4>
+                                        <p class="text-zinc-400 text-sm mb-3">Withdraw USD to your bank, or convert to USDT and send back to MEXC to repeat the trade. Each cycle takes ~30 minutes.</p>
+                                        <div class="bg-zinc-800 rounded-lg p-3 text-sm font-mono">
+                                            <span class="text-zinc-500">Profit banked:</span> <span class="text-emerald-400">+$359.13</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box border border-yellow-500/30 rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <span class="text-2xl">⚠️</span>
+                            <div>
+                                <h4 class="font-semibold text-yellow-400 mb-2">Critical: Check Withdrawal Status First</h4>
+                                <p class="text-zinc-400 text-sm">
+                                    Before EVERY trade, verify XMR withdrawals are enabled on your buy exchange. Exchanges occasionally pause withdrawals for maintenance. Getting stuck with coins you can't move kills the trade.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 7: Advanced Automation -->
+                <section id="module-7" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">07</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Advanced Automation</h2>
+                            <p class="text-zinc-500">WebSockets, auto-execution, and monitoring</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-white">Real-Time Price Feeds</h3>
+                        <p class="text-zinc-400 mb-6">
+                            REST API polling is fine for alerts, but for serious trading you want WebSocket connections. Sub-second price updates, no rate limit concerns.
+                        </p>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: Kraken WebSocket feed</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import asyncio
+import websockets
+import json
+
+async def kraken_feed():
+    uri = "wss://ws.kraken.com"
+    
+    async with websockets.connect(uri) as ws:
+        # Subscribe to XMR/USD ticker
+        subscribe = {
+            "event": "subscribe",
+            "pair": ["XMR/USD"],
+            "subscription": {"name": "ticker"}
+        }
+        await ws.send(json.dumps(subscribe))
+        
+        while True:
+            message = await ws.recv()
+            data = json.loads(message)
+            
+            # Skip subscription confirmations
+            if isinstance(data, dict):
+                continue
+                
+            # Parse ticker data
+            ticker = data[1]
+            bid = float(ticker['b'][0])
+            ask = float(ticker['a'][0])
+            
+            print(f"Kraken XMR/USD - Bid: ${bid:.2f} Ask: ${ask:.2f}")
+
+asyncio.run(kraken_feed())</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 mb-8">
+                        <h3 class="text-xl font-semibold mb-4 text-white">Full Monitoring Dashboard</h3>
+                        <p class="text-zinc-400 mb-6">
+                            Combine all three feeds into a single monitoring script that calculates spreads in real-time:
+                        </p>
+
+                        <div class="code-block border border-zinc-700 rounded-lg overflow-hidden" id="scripts">
+                            <div class="bg-zinc-800 px-4 py-2 text-xs text-zinc-400 flex justify-between items-center">
+                                <span>Python: Multi-exchange spread monitor</span>
+                                <button class="hover:text-white transition">Copy</button>
+                            </div>
+                            <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-300">import asyncio
+import aiohttp
+from datetime import datetime
+
+class SpreadMonitor:
+    def __init__(self):
+        self.prices = {
+            "kraken": {"bid": 0, "ask": 0},
+            "mexc": {"bid": 0, "ask": 0},
+            "tradeogre": {"bid": 0, "ask": 0}
+        }
+        self.threshold = 3.0
+    
+    async def fetch_prices(self, session):
+        """Fetch prices from all exchanges concurrently"""
+        tasks = [
+            self.fetch_kraken(session),
+            self.fetch_mexc(session),
+            self.fetch_tradeogre(session)
+        ]
+        await asyncio.gather(*tasks)
+    
+    async def fetch_kraken(self, session):
+        url = "https://api.kraken.com/0/public/Ticker?pair=XMRUSD"
+        async with session.get(url) as resp:
+            data = await resp.json()
+            ticker = data["result"]["XXMRZUSD"]
+            self.prices["kraken"] = {
+                "bid": float(ticker["b"][0]),
+                "ask": float(ticker["a"][0])
+            }
+    
+    async def fetch_mexc(self, session):
+        url = "https://api.mexc.com/api/v3/ticker/bookTicker?symbol=XMRUSDT"
+        async with session.get(url) as resp:
+            data = await resp.json()
+            self.prices["mexc"] = {
+                "bid": float(data["bidPrice"]),
+                "ask": float(data["askPrice"])
+            }
+    
+    async def fetch_tradeogre(self, session):
+        url = "https://tradeogre.com/api/v1/ticker/XMR-USDT"
+        async with session.get(url) as resp:
+            data = await resp.json()
+            self.prices["tradeogre"] = {
+                "bid": float(data["bid"]),
+                "ask": float(data["ask"])
+            }
+    
+    def calculate_spreads(self):
+        """Calculate all possible spreads"""
+        kraken_bid = self.prices["kraken"]["bid"]
+        spreads = []
+        
+        for exchange in ["mexc", "tradeogre"]:
+            ask = self.prices[exchange]["ask"]
+            if ask > 0:
+                spread = (kraken_bid - ask) / ask * 100
+                spreads.append({
+                    "route": f"{exchange} → kraken",
+                    "buy": ask,
+                    "sell": kraken_bid,
+                    "spread": spread
+                })
+        
+        return sorted(spreads, key=lambda x: x["spread"], reverse=True)
+    
+    def display(self, spreads):
+        """Pretty print current spreads"""
+        print(f"\n{'='*50}")
+        print(f"XMR Spread Monitor - {datetime.now().strftime('%H:%M:%S')}")
+        print(f"{'='*50}")
+        
+        for s in spreads:
+            emoji = "🟢" if s["spread"] >= self.threshold else "⚪"
+            print(f"{emoji} {s['route'].upper():20} | "
+                  f"Buy: ${s['buy']:>7.2f} | "
+                  f"Sell: ${s['sell']:>7.2f} | "
+                  f"Spread: {s['spread']:>5.2f}%")
+    
+    async def run(self):
+        async with aiohttp.ClientSession() as session:
+            while True:
+                try:
+                    await self.fetch_prices(session)
+                    spreads = self.calculate_spreads()
+                    self.display(spreads)
+                    
+                    # Alert if spread exceeds threshold
+                    for s in spreads:
+                        if s["spread"] >= self.threshold:
+                            # Add your alert function here
+                            pass
+                            
+                except Exception as e:
+                    print(f"Error: {e}")
+                
+                await asyncio.sleep(10)
+
+if __name__ == "__main__":
+    monitor = SpreadMonitor()
+    asyncio.run(monitor.run())</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="pro-tip border border-emerald-500/30 rounded-xl p-6">
+                        <div class="flex items-start gap-4">
+                            <span class="text-2xl">🚀</span>
+                            <div>
+                                <h4 class="font-semibold text-emerald-400 mb-2">Going Further: Auto-Execution</h4>
+                                <p class="text-zinc-400 text-sm">
+                                    Full automation (auto-buy, auto-withdraw, auto-sell) is possible but risky. You need robust error handling, slippage checks, and balance verification. Start manual, then automate one step at a time as you gain confidence.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 8: Risk Management -->
+                <section id="module-8" class="scroll-mt mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                            <span class="text-emerald-400 font-mono font-bold">08</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Risk Management</h2>
+                            <p class="text-zinc-500">Protecting your capital</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                <span class="text-red-400">⛔</span> Never Do This
+                            </h3>
+                            <ul class="space-y-3 text-zinc-400 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Trade more than you can afford to lose completely
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Skip the calculator — "the spread looks good enough"
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Buy before checking withdrawal status
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Leave API keys with withdrawal permissions in plaintext
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Trade during extreme volatility (>5% BTC moves)
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    Keep large balances on small exchanges
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Always Do This
+                            </h3>
+                            <ul class="space-y-3 text-zinc-400 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Start with small test trades ($100-500)
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Double-check withdrawal addresses every time
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Keep a trade log with actual profits/losses
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Use hardware 2FA (YubiKey) on all exchanges
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Set a daily/weekly stop-loss limit
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    Verify exchange solvency (proof of reserves)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Fee Reference Table -->
+                    <div id="fee-table" class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                        <h3 class="text-xl font-semibold mb-6 text-white">Fee Reference Table</h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-zinc-700">
+                                        <th class="text-left py-3 px-4 text-zinc-400 font-medium">Exchange</th>
+                                        <th class="text-left py-3 px-4 text-zinc-400 font-medium">Maker Fee</th>
+                                        <th class="text-left py-3 px-4 text-zinc-400 font-medium">Taker Fee</th>
+                                        <th class="text-left py-3 px-4 text-zinc-400 font-medium">XMR Withdrawal</th>
+                                        <th class="text-left py-3 px-4 text-zinc-400 font-medium">Min Withdraw</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-mono">
+                                    <tr class="border-b border-zinc-800">
+                                        <td class="py-3 px-4 text-white">Kraken</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.16%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.26%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.00015 XMR</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.05 XMR</td>
+                                    </tr>
+                                    <tr class="border-b border-zinc-800">
+                                        <td class="py-3 px-4 text-white">MEXC</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.10%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.10%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.0001 XMR</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.01 XMR</td>
+                                    </tr>
+                                    <tr class="border-b border-zinc-800">
+                                        <td class="py-3 px-4 text-white">TradeOgre</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.20%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.20%</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.0005 XMR</td>
+                                        <td class="py-3 px-4 text-zinc-300">0.001 XMR</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-zinc-500 text-sm mt-4">* Fees as of November 2025. Always verify current rates on exchange websites.</p>
+                    </div>
+                </section>
+
+                <!-- Completion -->
+                <section class="mb-20">
+                    <div class="bg-gradient-to-b from-emerald-500/10 to-zinc-900/50 border border-emerald-500/30 rounded-xl p-8 text-center">
+                        <div class="text-4xl mb-4">🎓</div>
+                        <h2 class="text-2xl font-bold mb-4">You're Ready</h2>
+                        <p class="text-zinc-400 max-w-lg mx-auto mb-6">
+                            You now have everything needed to execute profitable XMR spread trades. Start small, stay disciplined, and let the spreads come to you.
+                        </p>
+                        <div class="flex justify-center gap-4">
+                            <a href="#module-0" class="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold px-6 py-3 rounded-lg transition">
+                                Return to Quick Start
+                            </a>
+                            <a href="#calculator" class="bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-6 py-3 rounded-lg border border-zinc-700 transition">
+                                Open Calculator
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Calculator JavaScript -->
+    <script>
+        // Fee presets
+        const presets = {
+            "mexc-kraken": { buyFee: 0.001, sellFee: 0.0026, withdrawFee: 0.0001 },
+            "tradeogre-kraken": { buyFee: 0.002, sellFee: 0.0026, withdrawFee: 0.0005 },
+            "custom": { buyFee: 0.001, sellFee: 0.002, withdrawFee: 0.0001 }
+        };
+
+        function calculateSpread() {
+            const buyPrice = parseFloat(document.getElementById('buyPrice').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('sellPrice').value) || 0;
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const preset = document.getElementById('preset').value;
+            
+            const fees = presets[preset];
+            
+            // Calculate
+            const buyCost = amount * buyPrice * (1 + fees.buyFee);
+            const transferCost = fees.withdrawFee * sellPrice;
+            const receivedAmount = amount - fees.withdrawFee;
+            const sellProceeds = receivedAmount * sellPrice * (1 - fees.sellFee);
+            
+            const rawSpread = ((sellPrice - buyPrice) / buyPrice * 100);
+            const netProfit = sellProceeds - buyCost;
+            const netSpread = (netProfit / buyCost * 100);
+            const totalFees = buyCost - (amount * buyPrice) + 
+                             (receivedAmount * sellPrice) - sellProceeds + 
+                             transferCost;
+            
+            // Update display
+            document.getElementById('rawSpread').textContent = rawSpread.toFixed(2) + '%';
+            document.getElementById('totalFees').textContent = '$' + totalFees.toFixed(2);
+            document.getElementById('netSpread').textContent = netSpread.toFixed(2) + '%';
+            document.getElementById('netProfit').textContent = (netProfit >= 0 ? '+$' : '-$') + Math.abs(netProfit).toFixed(2);
+            
+            // Color coding
+            const profitEl = document.getElementById('netProfit');
+            if (netProfit > 0) {
+                profitEl.classList.remove('text-red-400');
+                profitEl.classList.add('text-emerald-400');
+            } else {
+                profitEl.classList.remove('text-emerald-400');
+                profitEl.classList.add('text-red-400');
+            }
+        }
+
+        // Attach listeners
+        ['buyPrice', 'sellPrice', 'amount', 'preset'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateSpread);
+            document.getElementById(id).addEventListener('change', calculateSpread);
+        });
+
+        // Initial calculation
+        calculateSpread();
+
+        // Sidebar active state
+        const sections = document.querySelectorAll('section[id^="module-"]');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+</body>
+</html>
+

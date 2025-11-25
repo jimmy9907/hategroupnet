@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMR Spread Trading | Kraken ↔ MEXC Arbitrage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Instrument Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .profit-glow {
+            text-shadow: 0 0 40px rgba(34, 197, 94, 0.5);
+        }
+        .terminal-bg {
+            background: linear-gradient(180deg, #0c0c0c 0%, #1a1a1a 100%);
+        }
+        .spread-pulse {
+            animation: pulse-spread 2s ease-in-out infinite;
+        }
+        @keyframes pulse-spread {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .ticker-scroll {
+            animation: ticker 20s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans antialiased">
+
+    <!-- Ticker Bar -->
+    <div class="bg-emerald-950 border-b border-emerald-900/50 overflow-hidden py-2">
+        <div class="ticker-scroll whitespace-nowrap inline-block">
+            <span class="inline-flex items-center gap-8 text-sm font-mono text-emerald-400">
+                <span>MEXC XMR/USDT <span class="text-white">$148.22</span></span>
+                <span class="text-emerald-600">•</span>
+                <span>Kraken XMR/USD <span class="text-white">$155.80</span></span>
+                <span class="text-emerald-600">•</span>
+                <span class="text-yellow-400">SPREAD: 5.1%</span>
+                <span class="text-emerald-600">•</span>
+                <span>TradeOgre XMR/BTC <span class="text-white">$146.55</span></span>
+                <span class="text-emerald-600">•</span>
+                <span>Kraken XMR/USD <span class="text-white">$155.80</span></span>
+                <span class="text-emerald-600">•</span>
+                <span class="text-yellow-400">SPREAD: 6.3%</span>
+                <span class="text-emerald-600 mx-8">•</span>
+                <span>MEXC XMR/USDT <span class="text-white">$148.22</span></span>
+                <span class="text-emerald-600">•</span>
+                <span>Kraken XMR/USD <span class="text-white">$155.80</span></span>
+                <span class="text-emerald-600">•</span>
+                <span class="text-yellow-400">SPREAD: 5.1%</span>
+                <span class="text-emerald-600">•</span>
+                <span>TradeOgre XMR/BTC <span class="text-white">$146.55</span></span>
+                <span class="text-emerald-600">•</span>
+                <span>Kraken XMR/USD <span class="text-white">$155.80</span></span>
+                <span class="text-emerald-600">•</span>
+                <span class="text-yellow-400">SPREAD: 6.3%</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="terminal-bg min-h-[90vh] flex items-center relative overflow-hidden">
+        <!-- Grid overlay -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-full px-4 py-2 text-sm mb-8">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        <span class="text-zinc-400">17 spreads detected in the last 24h</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl font-bold leading-[1.1] mb-6">
+                        Buy on MEXC.<br>
+                        Sell on Kraken.<br>
+                        <span class="text-emerald-400 profit-glow">Pocket the 6%.</span>
+                    </h1>
+                    
+                    <p class="text-xl text-zinc-400 mb-10 max-w-lg">
+                        XMR trades at different prices on different exchanges. We teach you how to exploit these gaps before the market corrects.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#case-study" class="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold px-8 py-4 rounded-lg text-lg transition inline-flex items-center justify-center gap-2">
+                            Read Case Study
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#how" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-medium px-8 py-4 rounded-lg text-lg transition inline-flex items-center justify-center">
+                            How It Works
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Live Trade Receipt -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 font-mono text-sm shadow-2xl">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
+                        <span class="text-zinc-500">TRADE EXECUTION LOG</span>
+                        <span class="text-emerald-400 text-xs">● COMPLETED</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Timestamp</span>
+                            <span class="text-zinc-300">2025-11-24 14:32:18 UTC</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Strategy</span>
+                            <span class="text-zinc-300">MEXC → Kraken</span>
+                        </div>
+                        
+                        <div class="h-px bg-zinc-800 my-4"></div>
+                        
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">BUY</span>
+                            <span class="text-white">53.2 XMR @ <span class="text-red-400">$142.00</span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Cost Basis</span>
+                            <span class="text-zinc-300">$7,554.40</span>
+                        </div>
+                        
+                        <div class="h-px bg-zinc-800 my-4"></div>
+                        
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">SELL</span>
+                            <span class="text-white">53.2 XMR @ <span class="text-emerald-400">$149.50</span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Gross Proceeds</span>
+                            <span class="text-zinc-300">$7,953.40</span>
+                        </div>
+                        
+                        <div class="h-px bg-zinc-800 my-4"></div>
+                        
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Transfer Fee</span>
+                            <span class="text-zinc-400">-$0.15</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500">Trading Fees</span>
+                            <span class="text-zinc-400">-$15.50</span>
+                        </div>
+                        
+                        <div class="bg-emerald-950/50 border border-emerald-900/50 rounded-lg p-4 mt-6">
+                            <div class="flex justify-between items-center">
+                                <span class="text-emerald-400 font-semibold">NET PROFIT</span>
+                                <span class="text-emerald-400 text-2xl font-bold">+$383.35</span>
+                            </div>
+                            <div class="flex justify-between mt-2 text-xs">
+                                <span class="text-zinc-500">Execution Time</span>
+                                <span class="text-zinc-400">~14 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why XMR -->
+    <section id="how" class="bg-zinc-950 py-24 border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Why XMR? Because everyone else left.</h2>
+                <p class="text-zinc-400 text-lg max-w-2xl mx-auto">Bitcoin arbitrage spreads are 0.01%. Monero spreads hit 8%. The regulatory pressure that killed XMR for institutions is exactly what creates opportunity for you.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                    <div class="text-4xl mb-4">🏃</div>
+                    <h3 class="text-xl font-semibold mb-3">Binance, OKX, Huobi Delisted</h3>
+                    <p class="text-zinc-400">When major exchanges delist, liquidity fragments across smaller venues. TradeOgre trades $8 below Kraken. That gap is yours.</p>
+                </div>
+                
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-xl font-semibold mb-3">Bots Can't Compete</h3>
+                    <p class="text-zinc-400">HFT firms won't touch privacy coins. No institutional arb bots. No market makers keeping spreads tight. Just retail vs retail.</p>
+                </div>
+                
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8">
+                    <div class="text-4xl mb-4">⏱️</div>
+                    <h3 class="text-xl font-semibold mb-3">2-Minute Block Time</h3>
+                    <p class="text-zinc-400">XMR confirms fast. Move coins between exchanges before the spread closes. Speed is the edge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spread Visualization -->
+    <section class="bg-black py-24 border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">The spread is the trade.</h2>
+                    <p class="text-zinc-400 text-lg mb-8">
+                        Forget candlesticks. Forget RSI. The only chart that matters is the price gap between exchanges. When Kraken is $155 and MEXC is $147, you don't need to predict anything.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-emerald-400 font-mono text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Spot the gap</h4>
+                                <p class="text-zinc-500">Our setup alerts you when spreads exceed your threshold.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-emerald-400 font-mono text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Buy low, transfer</h4>
+                                <p class="text-zinc-500">Purchase on the cheaper exchange. Withdraw to the premium one.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-emerald-400 font-mono text-sm">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Sell high, repeat</h4>
+                                <p class="text-zinc-500">Sell at market. Withdraw fiat or stablecoins. Do it again.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Gap Visualization -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-zinc-500 text-sm font-mono">XMR CROSS-EXCHANGE SPREAD</span>
+                        <span class="spread-pulse text-yellow-400 text-sm font-mono">● ACTIVE</span>
+                    </div>
+                    
+                    <div class="relative h-64 flex items-end justify-around gap-4 pt-8">
+                        <!-- Price axis labels -->
+                        <div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-zinc-600 font-mono py-4">
+                            <span>$160</span>
+                            <span>$155</span>
+                            <span>$150</span>
+                            <span>$145</span>
+                            <span>$140</span>
+                        </div>
+                        
+                        <!-- Bars -->
+                        <div class="flex-1 ml-12 flex items-end justify-around gap-6 h-full">
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="w-full bg-red-500/80 rounded-t" style="height: 30%"></div>
+                                <span class="text-zinc-400 text-sm">TradeOgre</span>
+                                <span class="text-red-400 font-mono font-bold">$146.55</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="w-full bg-orange-500/80 rounded-t" style="height: 50%"></div>
+                                <span class="text-zinc-400 text-sm">MEXC</span>
+                                <span class="text-orange-400 font-mono font-bold">$148.22</span>
+                            </div>
+                            
+                            <div class="flex flex-col items-center gap-2 flex-1">
+                                <div class="w-full bg-emerald-500/80 rounded-t" style="height: 85%"></div>
+                                <span class="text-zinc-400 text-sm">Kraken</span>
+                                <span class="text-emerald-400 font-mono font-bold">$155.80</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-zinc-800 flex justify-between items-center">
+                        <span class="text-zinc-500">Max Spread (TradeOgre → Kraken)</span>
+                        <span class="text-emerald-400 font-mono text-xl font-bold">+6.3%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get -->
+    <section id="case-study" class="bg-zinc-950 py-24 border-t border-zinc-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">What's in the course</h2>
+                <p class="text-zinc-400 text-lg">Everything you need. Nothing you don't.</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex gap-6">
+                    <div class="text-3xl">📊</div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Spread Calculator Sheet</h3>
+                        <p class="text-zinc-400">Plug in prices, fees, and transfer costs. See net profit instantly. Know if a spread is worth taking before you click buy.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex gap-6">
+                    <div class="text-3xl">🔔</div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Alert Configuration</h3>
+                        <p class="text-zinc-400">Step-by-step setup for price alerts across Kraken, MEXC, TradeOgre, and LocalMonero. Get notified on Telegram or Discord when gaps open.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex gap-6">
+                    <div class="text-3xl">🚀</div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Fast Transfer Playbook</h3>
+                        <p class="text-zinc-400">Optimal confirmation thresholds per exchange. How to stage funds for instant execution. Avoiding withdrawal queue delays.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex gap-6">
+                    <div class="text-3xl">💰</div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2">Fee Optimization</h3>
+                        <p class="text-zinc-400">Trading fee tiers, withdrawal fee comparisons, and the math to know your minimum profitable spread.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="pricing" class="bg-black py-24 border-t border-zinc-900">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4">Get the blueprint.</h2>
+            <p class="text-zinc-400 text-lg mb-12">One-time purchase. Lifetime access. No upsells.</p>
+            
+            <div class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800 rounded-2xl p-10">
+                <div class="text-sm text-zinc-500 mb-2 line-through">6 XMR</div>
+                <div class="text-6xl font-bold text-white mb-2">2 XMR</div>
+                <div class="text-zinc-400 mb-8">≈ $310 at current prices</div>
+                
+                <button class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-5 px-8 rounded-xl text-xl transition mb-6">
+                    Get Instant Access
+                </button>
+                
+                <div class="flex justify-center gap-6 text-sm text-zinc-500">
+                    <span class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        Instant download
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        XMR only
+                    </span>
+                </div>
+            </div>
+            
+            <p class="text-zinc-600 text-sm mt-8">Questions? Reach out on Session or SimpleX.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-zinc-600 text-sm">Trading involves risk. Past performance doesn't guarantee future results. This is education, not financial advice.</p>
+            <p class="text-zinc-700 text-xs mt-4">© 2025</p>
+        </div>
+    </footer>
+
+</body>
+</html>
